@@ -623,15 +623,6 @@ const DEFAULT_PRODUCT_PHOTOS = [
     createdAt: 'Catalog reference'
   },
   {
-    id: 'product-photo-rasi-rmh-series',
-    productId: 'rasi-rmh-462',
-    title: 'RMH 3456 hybrid maize seed pack',
-    category: 'Product Pack',
-    caption: 'Pack photo provided for this catalog listing. Confirm current stock and pack size with the shop.',
-    url: 'assets/product-photos/rasi-rmh-series.webp',
-    createdAt: 'Store reference'
-  },
-  {
     id: 'product-photo-sumil-sumimax',
     productId: 'sumil-sumimax',
     title: 'Sumi-Max pack',
