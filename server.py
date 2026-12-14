@@ -28,10 +28,10 @@ UPLOADS_DIR = BASE_DIR / "assets" / "uploads"
 ADMIN_FILE = DATA_DIR / "admin.json"
 PHOTOS_FILE = DATA_DIR / "photos.json"
 
-MAX_IMAGE_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_IMAGE_BYTES = 4 * 1024 * 1024  # 4 MB
 SESSION_TTL_SECONDS = 60 * 60 * 12  # 12 hours
-DEFAULT_ADMIN_USER = "admin"
-DEFAULT_ADMIN_PASS = "Birla@2026"
+DEFAULT_ADMIN_USER = os.environ.get("ADMIN_USERNAME", "admin")
+DEFAULT_ADMIN_PASS = os.environ.get("ADMIN_PASSWORD")
 
 DATA_LOCK = threading.Lock()
 SESSIONS: dict[str, dict] = {}
@@ -54,6 +54,11 @@ def _ensure_storage() -> None:
     UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
     if not ADMIN_FILE.exists():
+        if not DEFAULT_ADMIN_PASS or len(DEFAULT_ADMIN_PASS) < 12:
+            raise RuntimeError(
+                "Set ADMIN_PASSWORD to a private password of at least 12 characters "
+                "before the first local server start."
+            )
         salt, pw_hash = _hash_password(DEFAULT_ADMIN_PASS)
         ADMIN_FILE.write_text(
             json.dumps(
@@ -282,8 +287,8 @@ class ShopRequestHandler(BaseHTTPRequestHandler):
 
             current_pw = str(body.get("currentPassword", ""))
             new_pw = str(body.get("newPassword", ""))
-            if len(new_pw) < 6:
-                self._send_json(400, {"error": "New password must be at least 6 characters."})
+            if len(new_pw) < 12:
+                self._send_json(400, {"error": "New password must be at least 12 characters."})
                 return
 
             admin = _load_admin()
@@ -332,7 +337,7 @@ class ShopRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if len(raw_bytes) > MAX_IMAGE_BYTES:
-                self._send_json(400, {"error": "Image exceeds 5 MB maximum size."})
+                self._send_json(400, {"error": "Image exceeds 4 MB maximum size."})
                 return
 
             ext = _detect_image_ext(raw_bytes)

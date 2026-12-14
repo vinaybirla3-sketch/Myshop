@@ -1185,8 +1185,8 @@ function handleSelectedImageFile(file) {
     return;
   }
 
-  if (file.size > 5 * 1024 * 1024) {
-    uploadErrorBox.textContent = 'Image is larger than 5 MB. Please choose a smaller photo.';
+  if (file.size > 4 * 1024 * 1024) {
+    uploadErrorBox.textContent = 'Image is larger than 4 MB. Please choose a smaller photo.';
     uploadErrorBox.classList.add('show');
     return;
   }
@@ -1391,7 +1391,7 @@ adminLoginForm.addEventListener('submit', async (e) => {
     adminPanelModal.classList.add('open');
     showToast(`Welcome, ${adminSession.username}! You can now upload photos.`);
   } catch {
-    loginErrorBox.textContent = 'Cannot reach server. Make sure server.py is running.';
+    loginErrorBox.textContent = 'Could not reach the photo service. Check the site deployment or try again later.';
     loginErrorBox.classList.add('show');
   }
 });
@@ -1459,7 +1459,7 @@ photoUploadForm.addEventListener('submit', async (e) => {
     renderAdminPhotoList();
     showToast('Photo uploaded and published to the website!');
   } catch {
-    uploadErrorBox.textContent = 'Upload failed. Please ensure server.py is running.';
+    uploadErrorBox.textContent = 'Upload failed. Please check the site deployment or try again.';
     uploadErrorBox.classList.add('show');
   } finally {
     uploadSubmitBtn.disabled = false;

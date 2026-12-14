@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

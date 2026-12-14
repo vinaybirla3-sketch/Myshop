@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.netlify/
+public/
+data/admin.json
+data/photos.json
+assets/uploads/

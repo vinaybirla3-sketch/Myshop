@@ -668,7 +668,7 @@
           <label class="upload-dropzone" id="uploadDropzone" for="photoFileInput">
             <input type="file" id="photoFileInput" accept="image/png,image/jpeg,image/webp" />
             <strong style="display:block; color:var(--color-forest-dark); margin-bottom:4px;">Click to choose a photo or drag &amp; drop here</strong>
-            <span style="font-size:0.83rem; color:var(--color-ink-muted);">Supports JPG, PNG, WEBP (up to 5 MB)</span>
+            <span style="font-size:0.83rem; color:var(--color-ink-muted);">Supports JPG, PNG, WEBP (up to 4 MB)</span>
           </label>
 
           <div class="upload-preview" id="uploadPreviewBox">
@@ -725,8 +725,8 @@
             <input type="password" id="currentPasswordInput" required />
           </div>
           <div class="form-field" style="margin-bottom: 16px;">
-            <label for="newPasswordInput">New Password (minimum 6 characters)</label>
-            <input type="password" id="newPasswordInput" required minlength="6" />
+            <label for="newPasswordInput">New Password (minimum 12 characters)</label>
+            <input type="password" id="newPasswordInput" required minlength="12" />
           </div>
           <button type="submit" class="btn btn--forest">Update Admin Password</button>
         </form>
