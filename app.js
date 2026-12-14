@@ -559,15 +559,6 @@ const DEFAULT_SHOWCASE_PHOTOS = [
     createdAt: 'Store Showcase',
     isDefault: true
   },
-  {
-    id: 'default-seeds-nutrients',
-    title: 'Hybrid Seeds & Crop Inputs — Showcase',
-    category: 'Product Showcase',
-    caption: 'A representative seed and crop-input assortment. Individual product packs vary by brand and stock.',
-    url: 'assets/agri-showcase.jpg',
-    createdAt: 'Store Showcase',
-    isDefault: true
-  }
 ];
 
 const DEFAULT_PRODUCT_PHOTOS = [
